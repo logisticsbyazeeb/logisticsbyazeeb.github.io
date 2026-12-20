@@ -2,329 +2,143 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>thedocexpert.ae | Trade & Freight Solutions</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    html { scroll-behavior: smooth; }
-    body { background-color: #0b1329; color: #ffffff; line-height: 1.6; overflow-x: hidden; }
-
-    /* PRELOADER */
-    #preloader {
-      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-      background-color: #0b1329; z-index: 9999;
-      display: flex; flex-direction: column; justify-content: center; align-items: center;
-      transition: opacity 0.6s ease, visibility 0.6s ease;
-    }
-    .preloader-logo { font-size: 2rem; font-weight: 800; color: #ffffff; text-transform: lowercase; animation: logoPulse 1.5s infinite ease-in-out; }
-    .logo-accent { color: #f97316; }
-    .loader-bar { width: 120px; height: 3px; background: rgba(255,255,255,0.1); margin-top: 1.5rem; border-radius: 3px; overflow: hidden; position: relative; }
-    .loader-progress { width: 100%; height: 100%; background: #f97316; position: absolute; left: -100%; animation: loadingSlide 2s infinite ease-in-out; }
-
-    @keyframes logoPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
-    @keyframes loadingSlide { 0% { left: -100%; } 50% { left: 0%; } 100% { left: 100%; } }
-
-    /* HEADER */
-    .site-header { 
-      position: absolute; top: 0; left: 0; width: 100%; 
-      padding: 1.5rem 2.5rem; z-index: 100; 
-      display: flex; justify-content: space-between; align-items: center; 
-      flex-wrap: wrap; gap: 1rem;
-    }
-    .brand-logo { font-size: 1.5rem; font-weight: 800; color: #fff; text-decoration: none; text-transform: lowercase; white-space: nowrap; }
-    .main-nav { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; }
-    .nav-link { color: #e2e8f0; text-decoration: none; font-weight: 500; font-size: 0.95rem; transition: color 0.2s; }
-    .nav-link:hover, .nav-link.active { color: #f97316; }
-    
-    /* UNIFIED ORANGE BUTTONS */
-    .btn-orange { 
-      background: #f97316; 
-      color: #fff; 
-      padding: 0.7rem 1.4rem; 
-      border-radius: 30px; 
-      text-decoration: none; 
-      font-weight: 600; 
-      font-size: 0.9rem; 
-      border: none; 
-      cursor: pointer; 
-      transition: all 0.2s; 
-      box-shadow: 0 4px 14px rgba(249, 115, 22, 0.3); 
-      white-space: nowrap; 
-      display: inline-block;
-      text-align: center;
-    }
-    .btn-orange:hover { background: #ea580c; transform: translateY(-1px); }
-
-    /* HERO SECTION WITH CONTAINER SHIP BACKGROUND */
-    .hero-container {
-      position: relative;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      padding: 8rem 2.5rem 4rem;
-      background: linear-gradient(90deg, rgba(11, 19, 41, 0.92) 0%, rgba(11, 19, 41, 0.65) 50%, rgba(11, 19, 41, 0.3) 100%),
-                  url('https://images.unsplash.com/photo-1559297434-fae8a1916a79?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
-    }
-
-    .hero-content { max-width: 580px; z-index: 2; }
-    .hero-title { font-size: 3.8rem; font-weight: 800; line-height: 1.1; margin-bottom: 1.2rem; letter-spacing: -1px; }
-    .hero-subtitle { font-size: 1.05rem; color: #cbd5e1; margin-bottom: 2rem; line-height: 1.6; }
-    
-    .hero-actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
-    .btn-glass { background: rgba(255, 255, 255, 0.12); backdrop-filter: blur(10px); color: #fff; padding: 0.7rem 1.4rem; border-radius: 30px; text-decoration: none; font-weight: 600; font-size: 0.9rem; border: 1px solid rgba(255,255,255,0.2); transition: all 0.2s; }
-    .btn-glass:hover { background: rgba(255, 255, 255, 0.25); }
-
-    /* FLOATING OVERLAY CARDS */
-    .rating-card {
-      position: absolute; right: 22%; top: 20%;
-      background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px);
-      border-radius: 16px; padding: 1.25rem 1.5rem; color: #0f172a;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.25); width: 260px; z-index: 3;
-    }
-    .rating-title { font-size: 0.8rem; font-weight: 600; color: #475569; margin-bottom: 0.4rem; line-height: 1.3; }
-    .rating-score { font-size: 2rem; font-weight: 800; display: flex; align-items: center; gap: 0.4rem; }
-    .star-icon { color: #f59e0b; font-size: 1.4rem; }
-
-    .bottom-widget-left {
-      position: absolute; bottom: 3rem; left: 2.5rem;
-      background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(16px);
-      border: 1px solid rgba(255,255,255,0.12); border-radius: 16px;
-      padding: 1.25rem; display: flex; gap: 1rem; align-items: center; width: 330px; z-index: 3;
-    }
-    .widget-img { width: 80px; height: 65px; border-radius: 10px; object-fit: cover; }
-    .widget-text h4 { font-size: 0.7rem; text-transform: uppercase; color: #94a3b8; letter-spacing: 0.5px; }
-    .widget-text h3 { font-size: 0.9rem; font-weight: 700; color: #fff; margin: 0.2rem 0 0.3rem; }
-    .widget-text a { font-size: 0.8rem; color: #f97316; text-decoration: none; font-weight: 600; }
-
-    .tracking-card-right {
-      position: absolute; bottom: 3rem; right: 2.5rem;
-      background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(16px);
-      border: 1px solid rgba(255,255,255,0.12); border-radius: 16px;
-      padding: 1.25rem; width: 320px; z-index: 3;
-    }
-    .route-header { display: flex; justify-content: space-between; font-weight: 700; font-size: 1rem; margin-bottom: 0.8rem; }
-    .route-line { position: relative; height: 2px; background: rgba(255,255,255,0.2); margin: 0.8rem 0; }
-    .route-progress { position: absolute; left: 0; top: 0; height: 100%; width: 75%; background: #f97316; }
-    .plane-icon { position: absolute; left: 75%; top: -8px; color: #f97316; font-size: 1rem; }
-    .route-times { display: flex; justify-content: space-between; font-size: 0.75rem; color: #94a3b8; }
-    .route-times strong { color: #fff; display: block; margin-top: 0.1rem; }
-
-    /* SERVICES SECTION */
-    .services-section { background: #0f172a; padding: 5rem 2.5rem; }
-    .section-header { text-align: center; max-width: 600px; margin: 0 auto 3.5rem; }
-    .section-header h2 { font-size: 2rem; font-weight: 800; margin-bottom: 0.6rem; }
-    .section-header p { color: #94a3b8; font-size: 0.95rem; }
-
-    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; max-width: 1200px; margin: 0 auto; }
-    .service-card { background: #1e293b; border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; padding: 1.8rem; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s; }
-    .service-card:hover { transform: translateY(-4px); }
-    .service-card h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.6rem; color: #fff; }
-    .service-card p { color: #94a3b8; font-size: 0.9rem; margin-bottom: 1.5rem; }
-    .service-card .btn-orange { width: 100%; border-radius: 8px; margin-top: 1rem; }
-
-    /* FOOTER */
-    .site-footer { background: #0b1329; border-top: 1px solid rgba(255,255,255,0.06); padding: 4rem 2.5rem 2rem; color: #94a3b8; }
-    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2.5rem; max-width: 1200px; margin: 0 auto 3rem; }
-    .footer-col h4 { color: #fff; font-size: 1rem; margin-bottom: 1rem; font-weight: 700; }
-    .footer-col a { color: #94a3b8; text-decoration: none; display: block; margin-bottom: 0.5rem; font-size: 0.9rem; }
-    .footer-col a:hover { color: #f97316; }
-    .footer-bottom { text-align: center; border-top: 1px solid rgba(255,255,255,0.06); padding-top: 1.5rem; font-size: 0.85rem; }
-
-    /* WHATSAPP FLOAT */
-    .whatsapp-float { position: fixed; bottom: 25px; right: 25px; background: #25d366; color: white; width: 55px; height: 55px; border-radius: 50%; text-align: center; font-size: 28px; box-shadow: 0 4px 15px rgba(0,0,0,0.4); z-index: 1000; display: flex; align-items: center; justify-content: center; text-decoration: none; }
-
-    /* MODAL */
-    .modal { display: none; position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.75); z-index: 2000; justify-content: center; align-items: center; padding: 1rem; }
-    .modal.active { display: flex; }
-    .modal-content { background: #1e293b; padding: 2rem; border-radius: 16px; width: 100%; max-width: 460px; position: relative; color: #fff; border: 1px solid rgba(255,255,255,0.1); }
-    .close-btn { position: absolute; top: 1rem; right: 1.25rem; font-size: 1.4rem; cursor: pointer; border: none; background: none; color: #94a3b8; }
-    .form-group { margin-bottom: 1rem; }
-    .form-group label { display: block; font-weight: 600; margin-bottom: 0.4rem; font-size: 0.85rem; color: #cbd5e1; }
-    .form-group input, .form-group select { width: 100%; padding: 0.7rem; background: #0f172a; border: 1px solid #334155; border-radius: 8px; color: #fff; font-size: 0.9rem; }
-
-    /* RESPONSIVE BREAKPOINTS */
-    @media (max-width: 1024px) {
-      .rating-card, .bottom-widget-left, .tracking-card-right { display: none; }
-      .site-header { padding: 1.2rem 1.5rem; }
-      .hero-container { padding: 7rem 1.5rem 3rem; min-height: 85vh; }
-      .hero-title { font-size: 2.6rem; }
-      .hero-subtitle { font-size: 0.95rem; }
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The Doc Expert provides typing and administrative support for UAE government applications and document procedures in Abu Dhabi.">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>The Doc Expert | Abu Dhabi Typing &amp; Document Support</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-
-  <!-- PRELOADER -->
-  <div id="preloader">
-    <div class="preloader-logo"><span class="logo-accent">thedoc</span>expert<span class="logo-accent">.ae</span></div>
-    <div class="loader-bar"><div class="loader-progress"></div></div>
-  </div>
-
-  <!-- HEADER NAVIGATION -->
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <a href="index.html" class="brand-logo"><span class="logo-accent">thedoc</span>expert<span class="logo-accent">.ae</span></a>
-    <nav class="main-nav">
-      <a href="index.html" class="nav-link active">Home</a>
-      <a href="services.html" class="nav-link">Services</a>
-      <a href="about.html" class="nav-link">About Us</a>
-      <a href="contact.html" class="nav-link">Contact</a>
-      <button class="btn-orange" onclick="openQuoteForm()">Get a Quote</button>
-    </nav>
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="The Doc Expert home">
+        <span class="brand-mark" aria-hidden="true">DE</span>
+        <span class="brand-name">thedoc<span>expert</span>.ae</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation">&#9776;</button>
+      <nav class="main-nav" id="primary-navigation" aria-label="Main navigation">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="services.html">Services</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a class="button button-small nav-cta" href="contact.html">Talk to our team</a>
+      </nav>
+    </div>
   </header>
 
-  <!-- HERO SECTION WITH SHIP BACKGROUND -->
-  <section class="hero-container">
-    <div class="hero-content">
-      <h1 class="hero-title">Global Trade &amp; Logistics Expert</h1>
-      <p class="hero-subtitle">Fast, reliable, and cost-effective container transportation, JAFZA clearance, and warehouse operations across international markets.</p>
-      <div class="hero-actions">
-        <button class="btn-orange" onclick="openQuoteForm()">Get a Quote</button>
-        <a href="#services" class="btn-glass">Our Services</a>
-      </div>
-    </div>
-
-    <!-- RATING OVERLAY CARD -->
-    <div class="rating-card">
-      <div class="rating-title">Trusted by JAFZA &amp; UAE trade leaders for operational precision.</div>
-      <div class="rating-score">4.9 <span class="star-icon">★</span></div>
-    </div>
-
-    <!-- BOTTOM WIDGET CARD -->
-    <div class="bottom-widget-left">
-      <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=300&q=80" class="widget-img" alt="Cargo">
-      <div class="widget-text">
-        <h4>WAREHOUSING</h4>
-        <h3>Book Container Unloading Today</h3>
-        <a href="javascript:void(0)" onclick="openQuoteForm('Cargo Handling')">Book Now &rarr;</a>
-      </div>
-    </div>
-
-    <!-- TRACKING OVERLAY CARD -->
-    <div class="tracking-card-right">
-      <div class="route-header">
-        <span>DXB JAFZA</span>
-        <span style="color:#f97316;">➔</span>
-        <span>GLOBAL PORTS</span>
-      </div>
-      <div class="route-line">
-        <div class="route-progress"></div>
-        <div class="plane-icon">🚢</div>
-      </div>
-      <div class="route-times">
-        <div>DEPARTURE<strong>Cleared</strong></div>
-        <div style="text-align:right;">STATUS<strong>In Transit</strong></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SERVICES SECTION -->
-  <section class="services-section" id="services">
-    <div class="section-header">
-      <h2>Comprehensive Logistics Solutions</h2>
-      <p>Customized clearance, freight, and storage execution tailored to your supply chain.</p>
-    </div>
-
-    <div class="services-grid">
-      <div class="service-card">
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-grid">
         <div>
-          <h3>General Warehousing</h3>
-          <p>Secure storage facilities with full inventory tracking and JAFZA free zone access.</p>
+          <span class="eyebrow">Abu Dhabi typing centre</span>
+          <h1>Government paperwork, <em>made simpler.</em></h1>
+          <p class="hero-copy">Practical typing and administrative support for UAE applications and document procedures. We help you understand the paperwork and prepare it with care.</p>
+          <div class="hero-actions">
+            <a class="button" href="https://wa.me/971551588962?text=Hello%2C%20I%20need%20help%20with%20a%20document%20procedure." target="_blank" rel="noopener noreferrer">Chat on WhatsApp <span aria-hidden="true">&rarr;</span></a>
+            <a class="button button-light" href="services.html">Explore services</a>
+          </div>
+          <div class="hero-note"><span class="note-dot" aria-hidden="true"></span>Clear guidance. Careful document support.</div>
         </div>
-        <button class="btn-orange" onclick="openQuoteForm('General Warehousing')">Get a Quote</button>
+        <div class="hero-art" aria-label="Illustration of prepared application documents" role="img">
+          <div class="paper-stack" aria-hidden="true">
+            <div class="paper-top"><span class="paper-kicker">DOCUMENT SUPPORT</span><span class="paper-seal">&#10003;</span></div>
+            <h2 class="paper-title">Application<br>checklist</h2>
+            <p class="paper-subtitle">A clear start for your next step.</p>
+            <div class="paper-line"></div>
+            <div class="paper-line short"></div>
+            <div class="paper-line"></div>
+            <div class="paper-line short"></div>
+            <div class="paper-stamp">READY TO REVIEW</div>
+          </div>
+          <div class="floating-tag"><span class="tag-icon" aria-hidden="true">&#10003;</span><span>Support at every step</span></div>
+        </div>
       </div>
+    </section>
 
-      <div class="service-card">
+    <section class="section" aria-labelledby="services-heading">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">How we can help</span>
+          <h2 id="services-heading">Support for important paperwork</h2>
+          <p>Get help preparing common applications and documents, with the right next steps explained in plain language.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">01</div>
+            <h3>Visa &amp; immigration support</h3>
+            <p>Typing and administrative assistance for residence and immigration-related applications.</p>
+            <a class="text-link" href="services.html#visa">Explore service &rarr;</a>
+          </article>
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">02</div>
+            <h3>Emirates ID assistance</h3>
+            <p>Help preparing Emirates ID application and renewal paperwork in line with current requirements.</p>
+            <a class="text-link" href="services.html#emirates-id">Explore service &rarr;</a>
+          </article>
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">03</div>
+            <h3>Document typing &amp; support</h3>
+            <p>Document typing and administrative coordination for attestation and related procedures.</p>
+            <a class="text-link" href="services.html#documents">Explore service &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-band">
+      <div class="container trust-grid">
         <div>
-          <h3>Sea &amp; Air Freight</h3>
-          <p>Global sea container transport and expedited air freight forwarding solutions.</p>
+          <span class="eyebrow">Personal, practical support</span>
+          <h2>Less confusion.<br>More clarity.</h2>
+          <p>Government procedures can feel complicated. We help organize the paperwork and explain the process, while final decisions remain with the relevant authorities.</p>
         </div>
-        <button class="btn-orange" onclick="openQuoteForm('Sea and Air Freight')">Get a Quote</button>
-      </div>
-
-      <div class="service-card">
-        <div>
-          <h3>FTA &amp; Customs Clearance</h3>
-          <p>Federal Tax Authority filings, customs duty processing, and full trade compliance.</p>
+        <div class="trust-list" aria-label="Our service approach">
+          <div class="trust-item"><span class="check" aria-hidden="true">&#10003;</span><span>Careful preparation of documents</span></div>
+          <div class="trust-item"><span class="check" aria-hidden="true">&#10003;</span><span>Clear information about requirements</span></div>
+          <div class="trust-item"><span class="check" aria-hidden="true">&#10003;</span><span>Support for individuals and businesses</span></div>
+          <div class="trust-item"><span class="check" aria-hidden="true">&#10003;</span><span>Convenient direct contact</span></div>
         </div>
-        <button class="btn-orange" onclick="openQuoteForm('FTA Clearance Services')">Get a Quote</button>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- FOOTER -->
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">A straightforward process</span>
+          <h2>Know what happens next</h2>
+        </div>
+        <div class="process-grid">
+          <article class="process-step"><span class="step-number">STEP 01</span><h3>Tell us what you need</h3><p>Share the procedure or document you need help with by phone, email, or WhatsApp.</p></article>
+          <article class="process-step"><span class="step-number">STEP 02</span><h3>Review the requirements</h3><p>We discuss the paperwork and information needed for the service you request.</p></article>
+          <article class="process-step"><span class="step-number">STEP 03</span><h3>Prepare with care</h3><p>Get typing and administrative support to help you take the next step in the process.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="container cta-panel">
+        <div><span class="eyebrow">Need a hand?</span><h2>Talk to us about the procedure you have in mind.</h2></div>
+        <a class="button" href="contact.html">Get in touch <span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </section>
+  </main>
+
   <footer class="site-footer">
-    <div class="footer-grid">
-      <div class="footer-col">
-        <h4>thedocexpert.ae</h4>
-        <p>Precision trade documentation, JAFZA free zone operations, and global logistics execution.</p>
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true">DE</span><span class="brand-name">thedoc<span>expert</span>.ae</span></a>
+          <p>Typing and administrative support for UAE government procedures and document requirements in Abu Dhabi.</p>
+        </div>
+        <div><h2 class="footer-heading">Explore</h2><div class="footer-links"><a href="services.html">Our services</a><a href="about.html">About us</a><a href="contact.html">Contact</a></div></div>
+        <div><h2 class="footer-heading">Contact</h2><div class="footer-links"><a href="tel:+971551588962">+971 55 158 8962</a><a href="mailto:thedocexpert.ae@outlook.com">thedocexpert.ae@outlook.com</a><span>Abu Dhabi, United Arab Emirates</span></div></div>
       </div>
-      <div class="footer-col">
-        <h4>Contact Info</h4>
-        <a href="https://wa.me/971557159767" target="_blank">WhatsApp: +971 55 715 9767</a>
-        <a href="mailto:azeeb@thedocexpert.ae">Email: azeeb@thedocexpert.ae</a>
-      </div>
-      <div class="footer-col">
-        <h4>Location</h4>
-        <p>Jebel Ali Free Zone (JAFZA)</p>
-        <p>Dubai, United Arab Emirates</p>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <p>&copy; 2026 thedocexpert.ae. All Rights Reserved.</p>
+      <div class="footer-bottom"><span>&copy; <span data-current-year>2026</span> thedocexpert.ae. All rights reserved.</span><span>Administrative support only; government decisions are made by the relevant authorities.</span></div>
     </div>
   </footer>
-
-  <a href="https://wa.me/971557159767" class="whatsapp-float" target="_blank" title="Chat on WhatsApp">&#128172;</a>
-
-  <!-- MODAL -->
-  <div class="modal" id="quoteModal">
-    <div class="modal-content">
-      <button class="close-btn" onclick="closeQuoteForm()">✕</button>
-      <h2 style="margin-bottom: 0.4rem; font-size: 1.4rem;">Get a Quote</h2>
-      <p style="color: #94a3b8; margin-bottom: 1.2rem; font-size: 0.85rem;">Submit your trade or shipping details for an immediate quote.</p>
-      <form onsubmit="event.preventDefault(); alert('Quote Request Sent!'); closeQuoteForm();">
-        <div class="form-group">
-          <label>Full Name</label>
-          <input type="text" placeholder="Your Name" required>
-        </div>
-        <div class="form-group">
-          <label>Email Address</label>
-          <input type="email" placeholder="name@company.com" required>
-        </div>
-        <div class="form-group">
-          <label>Select Service</label>
-          <select id="serviceSelect">
-            <option value="General Warehousing">General Warehousing</option>
-            <option value="Cargo Handling">Cargo Handling</option>
-            <option value="Sea and Air Freight">Sea &amp; Air Freight</option>
-            <option value="Land Transportation">Land Transportation</option>
-            <option value="FTA Clearance Services">FTA Clearance Services</option>
-            <option value="Tobacco and Excise Products">Tobacco &amp; Excise Products</option>
-          </select>
-        </div>
-        <button type="submit" class="btn-orange" style="width: 100%; border-radius: 8px; margin-top: 0.5rem;">Submit Quote</button>
-      </form>
-    </div>
-  </div>
-
-  <script>
-    const startTime = Date.now();
-    window.addEventListener('load', () => {
-      const remainingTime = Math.max(0, 3000 - (Date.now() - startTime));
-      setTimeout(() => {
-        const preloader = document.getElementById('preloader');
-        preloader.style.opacity = '0';
-        preloader.style.visibility = 'hidden';
-      }, remainingTime);
-    });
-
-    function openQuoteForm(serviceName) {
-      document.getElementById('quoteModal').classList.add('active');
-      if(serviceName) document.getElementById('serviceSelect').value = serviceName;
-    }
-    function closeQuoteForm() {
-      document.getElementById('quoteModal').classList.remove('active');
-    }
-  </script>
+  <a class="whatsapp-float" href="https://wa.me/971551588962" target="_blank" rel="noopener noreferrer" aria-label="Chat with The Doc Expert on WhatsApp"><span aria-hidden="true">&#9993;</span> WhatsApp</a>
 </body>
 </html>

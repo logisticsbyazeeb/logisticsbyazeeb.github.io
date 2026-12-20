@@ -2,209 +2,84 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact Us | thedocexpert.ae</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    html { scroll-behavior: smooth; }
-    body { background-color: #0b1329; color: #ffffff; line-height: 1.6; overflow-x: hidden; }
-
-    /* PRELOADER */
-    #preloader {
-      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-      background-color: #0b1329; z-index: 9999;
-      display: flex; flex-direction: column; justify-content: center; align-items: center;
-      transition: opacity 0.6s ease, visibility 0.6s ease;
-    }
-    .preloader-logo { font-size: 2rem; font-weight: 800; color: #ffffff; text-transform: lowercase; }
-    .logo-accent { color: #f97316; }
-    .loader-bar { width: 120px; height: 3px; background: rgba(255,255,255,0.1); margin-top: 1.5rem; border-radius: 3px; overflow: hidden; position: relative; }
-    .loader-progress { width: 100%; height: 100%; background: #f97316; position: absolute; left: -100%; animation: loadingSlide 2s infinite ease-in-out; }
-
-    @keyframes loadingSlide { 0% { left: -100%; } 50% { left: 0%; } 100% { left: 100%; } }
-
-    /* HEADER */
-    .site-header { 
-      position: relative; width: 100%; 
-      padding: 1.5rem 2.5rem; z-index: 100; 
-      display: flex; justify-content: space-between; align-items: center; 
-      flex-wrap: wrap; gap: 1rem; border-bottom: 1px solid rgba(255,255,255,0.06);
-    }
-    .brand-logo { font-size: 1.5rem; font-weight: 800; color: #fff; text-decoration: none; text-transform: lowercase; white-space: nowrap; }
-    .main-nav { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; }
-    .nav-link { color: #e2e8f0; text-decoration: none; font-weight: 500; font-size: 0.95rem; transition: color 0.2s; }
-    .nav-link:hover, .nav-link.active { color: #f97316; }
-    .btn-orange { background: #f97316; color: #fff; padding: 0.7rem 1.4rem; border-radius: 30px; text-decoration: none; font-weight: 600; font-size: 0.9rem; border: none; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 14px rgba(249, 115, 22, 0.3); white-space: nowrap; }
-    .btn-orange:hover { background: #ea580c; transform: translateY(-1px); }
-
-    /* CONTACT LAYOUT */
-    .contact-container { padding: 5rem 2.5rem; max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 3rem; }
-    .contact-info h1 { font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem; }
-    .contact-info p { color: #cbd5e1; margin-bottom: 2rem; font-size: 1.05rem; }
-
-    .info-box { background: #1e293b; border-radius: 12px; padding: 1.5rem; margin-bottom: 1rem; border: 1px solid rgba(255,255,255,0.06); }
-    .info-box h3 { color: #f97316; font-size: 0.9rem; text-transform: uppercase; margin-bottom: 0.4rem; }
-    .info-box a, .info-box p { color: #fff; font-size: 1.05rem; font-weight: 600; text-decoration: none; }
-
-    .contact-form-card { background: #1e293b; border-radius: 20px; padding: 2.5rem; border: 1px solid rgba(255,255,255,0.06); }
-    .form-group { margin-bottom: 1.2rem; }
-    .form-group label { display: block; font-weight: 600; margin-bottom: 0.4rem; font-size: 0.85rem; color: #cbd5e1; }
-    .form-group input, .form-group textarea { width: 100%; padding: 0.8rem; background: #0f172a; border: 1px solid #334155; border-radius: 8px; color: #fff; font-size: 0.95rem; }
-
-    /* FOOTER */
-    .site-footer { background: #0b1329; border-top: 1px solid rgba(255,255,255,0.06); padding: 4rem 2.5rem 2rem; color: #94a3b8; }
-    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2.5rem; max-width: 1200px; margin: 0 auto 3rem; }
-    .footer-col h4 { color: #fff; font-size: 1rem; margin-bottom: 1rem; font-weight: 700; }
-    .footer-col a { color: #94a3b8; text-decoration: none; display: block; margin-bottom: 0.5rem; font-size: 0.9rem; }
-    .footer-col a:hover { color: #f97316; }
-    .footer-bottom { text-align: center; border-top: 1px solid rgba(255,255,255,0.06); padding-top: 1.5rem; font-size: 0.85rem; }
-
-    /* WHATSAPP FLOAT */
-    .whatsapp-float { position: fixed; bottom: 25px; right: 25px; background: #25d366; color: white; width: 55px; height: 55px; border-radius: 50%; text-align: center; font-size: 28px; box-shadow: 0 4px 15px rgba(0,0,0,0.4); z-index: 1000; display: flex; align-items: center; justify-content: center; text-decoration: none; }
-
-    /* MODAL */
-    .modal { display: none; position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.75); z-index: 2000; justify-content: center; align-items: center; padding: 1rem; }
-    .modal.active { display: flex; }
-    .modal-content { background: #1e293b; padding: 2rem; border-radius: 16px; width: 100%; max-width: 460px; position: relative; color: #fff; border: 1px solid rgba(255,255,255,0.1); }
-    .close-btn { position: absolute; top: 1rem; right: 1.25rem; font-size: 1.4rem; cursor: pointer; border: none; background: none; color: #94a3b8; }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Contact The Doc Expert in Abu Dhabi for typing and administrative support with UAE government procedures.">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>Contact | The Doc Expert Abu Dhabi</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-
-  <!-- PRELOADER -->
-  <div id="preloader">
-    <div class="preloader-logo"><span class="logo-accent">thedoc</span>expert<span class="logo-accent">.ae</span></div>
-    <div class="loader-bar"><div class="loader-progress"></div></div>
-  </div>
-
-  <!-- HEADER -->
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <a href="index.html" class="brand-logo"><span class="logo-accent">thedoc</span>expert<span class="logo-accent">.ae</span></a>
-    <nav class="main-nav">
-      <a href="index.html" class="nav-link">Home</a>
-      <a href="services.html" class="nav-link">Services</a>
-      <a href="about.html" class="nav-link">About Us</a>
-      <a href="contact.html" class="nav-link active">Contact</a>
-      <button class="btn-orange" onclick="openQuoteForm()">Get a Quote</button>
-    </nav>
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="The Doc Expert home"><span class="brand-mark" aria-hidden="true">DE</span><span class="brand-name">thedoc<span>expert</span>.ae</span></a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation">&#9776;</button>
+      <nav class="main-nav" id="primary-navigation" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="about.html">About</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+        <a class="button button-small nav-cta" href="https://wa.me/971551588962" target="_blank" rel="noopener noreferrer">WhatsApp us</a>
+      </nav>
+    </div>
   </header>
 
-  <!-- MAIN CONTACT SECTION -->
-  <section class="contact-container">
-    <div class="contact-info">
-      <h1>Get in Touch</h1>
-      <p>Have questions about container clearance, FTA compliance, or warehousing in JAFZA? Reach out to us directly.</p>
-
-      <div class="info-box">
-        <h3>WhatsApp Direct</h3>
-        <a href="https://wa.me/971557159767" target="_blank">+971 55 715 9767</a>
+  <main id="main">
+    <section class="page-intro">
+      <div class="container">
+        <span class="eyebrow">Get in touch</span>
+        <h1>Tell us what you need help with.</h1>
+        <p>Reach out about a government procedure, application, or document. We will discuss the support you need and the next step.</p>
       </div>
-
-      <div class="info-box">
-        <h3>Email Address</h3>
-        <a href="mailto:care.jafops@outlook.com">care.jafops@outlook.com</a>
+    </section>
+    <section class="section">
+      <div class="container contact-grid">
+        <article class="contact-card">
+          <div class="service-icon" aria-hidden="true">&#9742;</div>
+          <h2>Call us</h2>
+          <p>Speak with us about your paperwork or the service you are looking for.</p>
+          <a class="contact-value" href="tel:+971551588962">+971 55 158 8962</a>
+          <a class="button button-light button-small" href="tel:+971551588962">Call now</a>
+        </article>
+        <article class="contact-card">
+          <div class="service-icon" aria-hidden="true">&#9993;</div>
+          <h2>Email us</h2>
+          <p>Send a short description of the procedure or document you need help with.</p>
+          <a class="contact-value" href="mailto:thedocexpert.ae@outlook.com">thedocexpert.ae@outlook.com</a>
+          <a class="button button-light button-small" href="mailto:thedocexpert.ae@outlook.com">Send an email</a>
+        </article>
+        <article class="contact-card location-card">
+          <div><span class="eyebrow">Our location</span><h2>Abu Dhabi, United Arab Emirates</h2><p>Contact us to discuss your request and available support.</p></div>
+          <div class="location-pin" aria-hidden="true">AD</div>
+        </article>
+        <article class="contact-card">
+          <div class="service-icon" aria-hidden="true">WA</div>
+          <h2>Message on WhatsApp</h2>
+          <p>Send a message when it is convenient. Include the service or procedure you are asking about.</p>
+          <a class="button button-small" href="https://wa.me/971551588962?text=Hello%2C%20I%20would%20like%20help%20with%20a%20document%20procedure." target="_blank" rel="noopener noreferrer">Start a chat <span aria-hidden="true">&rarr;</span></a>
+        </article>
+        <article class="contact-card">
+          <div class="service-icon" aria-hidden="true">&#9432;</div>
+          <h2>What to include</h2>
+          <p>Share the type of application or document involved. Please do not send sensitive identity documents until we have discussed your request.</p>
+          <a class="text-link" href="services.html">View our services &rarr;</a>
+        </article>
       </div>
+    </section>
+  </main>
 
-      <div class="info-box">
-        <h3>Office Location</h3>
-        <p>Jebel Ali Free Zone (JAFZA)<br>Dubai, United Arab Emirates</p>
-      </div>
-    </div>
-
-    <div class="contact-form-card">
-      <h2 style="margin-bottom: 1.5rem; font-size: 1.5rem;">Send a Message</h2>
-      <form onsubmit="event.preventDefault(); alert('Message sent successfully!');">
-        <div class="form-group">
-          <label>Your Name</label>
-          <input type="text" placeholder="Full Name" required>
-        </div>
-        <div class="form-group">
-          <label>Email Address</label>
-          <input type="email" placeholder="name@company.com" required>
-        </div>
-        <div class="form-group">
-          <label>Message</label>
-          <textarea rows="4" placeholder="How can we help you?" required></textarea>
-        </div>
-        <button type="submit" class="btn-orange" style="width: 100%; border-radius: 8px; margin-top: 0.5rem;">Send Message</button>
-      </form>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
   <footer class="site-footer">
-    <div class="footer-grid">
-      <div class="footer-col">
-        <h4>thedocexpert.ae</h4>
-        <p>Precision trade documentation, JAFZA free zone operations, and global logistics execution.</p>
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-brand"><a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true">DE</span><span class="brand-name">thedoc<span>expert</span>.ae</span></a><p>Typing and administrative support for UAE government procedures and document requirements in Abu Dhabi.</p></div>
+        <div><h2 class="footer-heading">Explore</h2><div class="footer-links"><a href="services.html">Our services</a><a href="about.html">About us</a><a href="contact.html">Contact</a></div></div>
+        <div><h2 class="footer-heading">Contact</h2><div class="footer-links"><a href="tel:+971551588962">+971 55 158 8962</a><a href="mailto:thedocexpert.ae@outlook.com">thedocexpert.ae@outlook.com</a><span>Abu Dhabi, United Arab Emirates</span></div></div>
       </div>
-      <div class="footer-col">
-        <h4>Contact Info</h4>
-        <a href="https://wa.me/971557159767" target="_blank">WhatsApp: +971 55 715 9767</a>
-        <a href="mailto:care.jafops@outlook.com">Email: care.jafops@outlook.com</a>
-      </div>
-      <div class="footer-col">
-        <h4>Location</h4>
-        <p>Jebel Ali Free Zone (JAFZA)</p>
-        <p>Dubai, United Arab Emirates</p>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <p>&copy; 2026 thedocexpert.ae. All Rights Reserved.</p>
+      <div class="footer-bottom"><span>&copy; <span data-current-year>2026</span> thedocexpert.ae. All rights reserved.</span><span>Administrative support only; government decisions are made by the relevant authorities.</span></div>
     </div>
   </footer>
-
-  <a href="https://wa.me/971557159767" class="whatsapp-float" target="_blank" title="Chat on WhatsApp">&#128172;</a>
-
-  <!-- MODAL -->
-  <div class="modal" id="quoteModal">
-    <div class="modal-content">
-      <button class="close-btn" onclick="closeQuoteForm()">✕</button>
-      <h2 style="margin-bottom: 0.4rem; font-size: 1.4rem;">Get a Quote</h2>
-      <p style="color: #94a3b8; margin-bottom: 1.2rem; font-size: 0.85rem;">Submit your trade or shipping details for an immediate quote.</p>
-      <form onsubmit="event.preventDefault(); alert('Quote Request Sent!'); closeQuoteForm();">
-        <div class="form-group">
-          <label>Full Name</label>
-          <input type="text" placeholder="Your Name" required>
-        </div>
-        <div class="form-group">
-          <label>Email Address</label>
-          <input type="email" placeholder="name@company.com" required>
-        </div>
-        <div class="form-group">
-          <label>Select Service</label>
-          <select id="serviceSelect">
-            <option value="General Warehousing">General Warehousing</option>
-            <option value="Cargo Handling">Cargo Handling</option>
-            <option value="Sea and Air Freight">Sea &amp; Air Freight</option>
-            <option value="Land Transportation">Land Transportation</option>
-            <option value="FTA Clearance Services">FTA Clearance Services</option>
-            <option value="Tobacco and Excise Products">Tobacco &amp; Excise Products</option>
-          </select>
-        </div>
-        <button type="submit" class="btn-orange" style="width: 100%; border-radius: 8px; margin-top: 0.5rem;">Submit Quote</button>
-      </form>
-    </div>
-  </div>
-
-  <script>
-    const startTime = Date.now();
-    window.addEventListener('load', () => {
-      const remainingTime = Math.max(0, 3000 - (Date.now() - startTime));
-      setTimeout(() => {
-        const preloader = document.getElementById('preloader');
-        preloader.style.opacity = '0';
-        preloader.style.visibility = 'hidden';
-      }, remainingTime);
-    });
-
-    function openQuoteForm(serviceName) {
-      document.getElementById('quoteModal').classList.add('active');
-      if(serviceName) document.getElementById('serviceSelect').value = serviceName;
-    }
-    function closeQuoteForm() {
-      document.getElementById('quoteModal').classList.remove('active');
-    }
-  </script>
+  <a class="whatsapp-float" href="https://wa.me/971551588962" target="_blank" rel="noopener noreferrer" aria-label="Chat with The Doc Expert on WhatsApp"><span aria-hidden="true">&#9993;</span> WhatsApp</a>
 </body>
 </html>
